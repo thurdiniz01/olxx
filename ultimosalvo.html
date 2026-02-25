@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta property="og:title" content="Compra Segura | OLX">
+    <meta property="og:image" content="https://img.olx.com.br/thumbs/85/853610720382006.webp">
+    <meta charset="utf-8"/>
+    <title>Checkout | Compra Segura OLX</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet"/>
+    <style>
+        /* RESET BÁSICO */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Nunito Sans', sans-serif; }
+        body { background-color: #F5F6F7; color: #4A4A4A; padding-bottom: 50px; }
+
+        /* HEADER */
+        header { background: white; padding: 12px 20px; border-bottom: 1px solid #E5E7EB; display: flex; align-items: center; justify-content: center; position: sticky; top: 0; z-index: 100; }
+        .header-container { width: 100%; max-width: 1100px; display: flex; align-items: center; }
+
+        /* CONTEÚDO PRINCIPAL */
+        .main-container { max-width: 1100px; margin: 20px auto; padding: 0 15px; display: grid; grid-template-columns: 1fr; gap: 20px; }
+        @media (min-width: 768px) { .main-container { grid-template-columns: 2fr 1fr; } }
+
+        /* CARDS ESTILO OLX */
+        .card { background: white; border-radius: 8px; padding: 20px; border: 1px solid #E5E7EB; margin-bottom: 15px; position: relative; }
+        .card-active { border: 2px solid #6E0AD6; background-color: #F9F5FF; }
+        .badge-recom { position: absolute; top: -10px; left: 15px; background: #6E0AD6; color: white; font-size: 10px; padding: 2px 8px; border-radius: 4px; font-weight: bold; text-transform: uppercase; }
+
+        /* TEXTOS E ELEMENTOS */
+        h1 { font-size: 22px; font-weight: 700; margin-bottom: 20px; color: #111; }
+        h2 { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
+        .text-sm { font-size: 13px; color: #666; line-height: 1.4; }
+        .price-line { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; }
+        .total-line { display: flex; justify-content: space-between; font-size: 18px; font-weight: 800; border-top: 1px solid #EEE; padding-top: 15px; margin-top: 15px; color: #000; }
+
+        /* BOTÕES */
+        .btn-mudar { background: none; border: none; color: #6E0AD6; font-weight: 700; font-size: 13px; cursor: pointer; text-decoration: underline; margin-top: 8px; display: block; }
+        .btn-pagar { background: #F28000; color: white; border: none; width: 100%; padding: 16px; border-radius: 30px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 20px; transition: background 0.2s; box-shadow: 0 4px 12px rgba(242, 128, 0, 0.2); }
+        .btn-pagar:hover { background: #E07600; }
+
+        /* MODAL DE ENDEREÇO */
+        #overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 200; backdrop-filter: blur(2px); }
+        #modal { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; width: 90%; max-width: 400px; padding: 25px; border-radius: 12px; z-index: 201; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+        .modal-title { font-weight: 700; font-size: 18px; margin-bottom: 15px; }
+        .modal-input { width: 100%; padding: 12px; margin-bottom: 12px; border: 1px solid #CCC; border-radius: 6px; font-size: 15px; outline-color: #6E0AD6; }
+        .btn-salvar { background: #6E0AD6; color: white; border: none; width: 100%; padding: 12px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+
+        /* FOOTER */
+        footer { margin-top: 40px; padding: 30px 20px; background: #6E0AD6; border-top: 1px solid #E5E7EB; text-align: center; }
+        .logo-olx { width: 60px; filter: grayscale(1); opacity: 0.5; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-container">
+        <svg viewBox="0 0 40 40" style="width: 55px; height: 30px;"><path fill="#6E0AD6" d="M7.579 26.294c-2.282 0-3.855-1.89-3.855-4.683 0-2.82 1.573-4.709 3.855-4.709 2.28 0 3.855 1.889 3.855 4.682 0 2.82-1.574 4.71-3.855 4.71m0 3.538c4.222 0 7.578-3.512 7.578-8.248 0-4.682-3.173-8.22-7.578-8.22C3.357 13.363 0 16.874 0 21.61c0 4.763 3.173 8.221 7.579 8.221"></path></svg>
+        <span style="margin-left: 12px; font-weight: 700; color: #6E0AD6; font-size: 15px;">Compra Segura</span>
+    </div>
+</header>
+
+<div class="main-container">
+    <div>
+        <h1>Confirme sua compra</h1>
+
+        <div class="card card-active">
+            <div class="badge-recom">Recomendado</div>
+            <h2>Entrega</h2>
+            <div style="display: flex; gap: 15px;">
+                <span style="font-size: 24px;">🚚</span>
+                <div>
+                    <p style="font-weight: 700; font-size: 14px;">Entrega pela OLX</p>
+                    <p id="exibir-rua" class="text-sm">Seu endereço aqui!</p>
+                    <p id="exibir-cidade" class="text-sm">Seu bairro/ cidade aqui!</p>
+                    <button class="btn-mudar" id="abrir-modal">Mudar endereço</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="opacity: 0.6;">
+            <div style="display: flex; gap: 15px;">
+                <span style="font-size: 24px;">🤝</span>
+                <div>
+                    <p style="font-weight: 700; font-size: 14px;">Retirar com vendedor</p>
+                    <p class="text-sm">Centro, São Bernardo do Campo - SP</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card card-active">
+            <h2>Forma de pagamento</h2>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; gap: 12px; align-items: center;">
+                    <span style="font-size: 20px;">💠</span>
+                    <div>
+                        <p style="font-weight: 700; font-size: 14px;">Pix</p>
+                        <p class="text-sm" style="color: #28a745;">Aprovação imediata</p>
+                    </div>
+                </div>
+                <input type="radio" checked style="accent-color: #6E0AD6; width: 20px; height: 20px;">
+            </div>
+        </div>
+    </div>
+
+    <div style="position: relative;">
+        <div class="card">
+            <h2>Resumo</h2>
+            <div style="display: flex; gap: 12px; margin-bottom: 20px;">
+                <img src="https://img.olx.com.br/images/66/666522907781286.webp" style="width: 64px; height: 64px; border-radius: 6px; object-fit: cover;">
+                <p style="font-size: 13px; font-weight: 600; line-height: 1.3;">Placa de Video ASRock Radeon RX 6600 XT Challenger D OC, 8GB, GDDR6, 128-Bit, 90-GA2TZZ-00</p>
+            </div>
+
+            <div class="price-line"><span>Valor do produto</span><span>R$ 650,20</span></div>
+            <div class="price-line"><span>Garantia da OLX</span><span>R$ 4,70</span></div>
+            <div class="price-line"><span style="color: #28a745; font-weight: 700;">Frete</span><span style="color: #28a745; font-weight: 700;">Grátis</span></div>
+
+            <div class="total-line">
+                <span>Total a pagar</span>
+                <span>R$ 654,90</span>
+            </div>
+
+            <button class="btn-pagar" id="btn-pagar-final">Pagar R$ 654,90</button>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <svg viewBox="0 0 40 40" class="logo-olx"><path d="M7.579 26.294c-2.282 0-3.855-1.89-3.855-4.683 0-2.82 1.573-4.709 3.855-4.709 2.28 0 3.855 1.889 3.855 4.682 0 2.82-1.574 4.71-3.855 4.71m0 3.538c4.222 0 7.578-3.512 7.578-8.248 0-4.682-3.173-8.22-7.578-8.22C3.357 13.363 0 16.874 0 21.61c0 4.763 3.173 8.221 7.579 8.221"></path></svg>
+    <p style="font-size: 12px; color: #999; margin-top: 10px;">© OLX Brasil. Todos os direitos reservados.</p>
+</footer>
+
+<div id="overlay"></div>
+<div id="modal">
+    <p class="modal-title">Endereço de entrega</p>
+    <input type="text" id="in-rua" class="modal-input" placeholder="Rua e número">
+    <input type="text" id="in-cidade" class="modal-input" placeholder="Bairro, Cidade e UF">
+    <button class="btn-salvar" id="btn-salvar-endereco">Confirmar Endereço</button>
+</div>
+
+<script>
+    // 1. Definição dos Elementos
+    const overlay = document.getElementById('overlay');
+    const modal = document.getElementById('modal');
+    const btnAbrir = document.getElementById('abrir-modal');
+    const btnSalvar = document.getElementById('btn-salvar-endereco');
+    const btnPagarFinal = document.getElementById('btn-pagar-final');
+
+    // 2. Lógica do Modal de Endereço
+    btnAbrir.onclick = function() {
+        overlay.style.display = 'block';
+        modal.style.display = 'block';
+    };
+
+    overlay.onclick = function() {
+        overlay.style.display = 'none';
+        modal.style.display = 'none';
+    };
+
+    btnSalvar.onclick = function() {
+        const rua = document.getElementById('in-rua').value;
+        const cidade = document.getElementById('in-cidade').value;
+        
+        if(rua !== "" && cidade !== "") {
+            document.getElementById('exibir-rua').innerText = rua;
+            document.getElementById('exibir-cidade').innerText = cidade;
+            overlay.style.display = 'none';
+            modal.style.display = 'none';
+        } else {
+            alert("Por favor, preencha o endereço completo.");
+        }
+    };
+
+    // 3. Lógica do Botão de Pagamento (Redirecionamento)
+    btnPagarFinal.onclick = function() {
+        // Redireciona para o arquivo de resumo
+        window.location.href = "resumo.html";
+    };
+</script>
+
+</body>
+</html>
+
+    
+
+     
+</script>
+
+</body>
+</html>
